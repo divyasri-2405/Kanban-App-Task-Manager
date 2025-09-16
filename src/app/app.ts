@@ -1,12 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { KanbanBoard } from './components/kanban-board/kanban-board';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [KanbanBoard],
+  templateUrl: './app.html'
 })
-export class App {
-  protected readonly title = signal('kanban-app');
-}
+export class App {}

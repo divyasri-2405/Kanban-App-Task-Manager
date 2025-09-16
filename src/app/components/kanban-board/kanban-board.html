@@ -1,0 +1,52 @@
+<!-- Add New Task -->
+<div class="add-task">
+  <input [(ngModel)]="newTask" placeholder="Enter new task">
+  <button (click)="addTask()">Add</button>
+</div>
+
+<div class="board">
+  <!-- To Do Column -->
+  <div class="column">
+    <h3>📝 To Do</h3>
+    <div *ngFor="let task of getTasks('todo'); let i = index" class="task">
+      <span *ngIf="editIndex !== i">{{ task.title }}</span>
+      <input *ngIf="editIndex === i" [(ngModel)]="editValue">
+      
+      <div class="actions">
+        <button *ngIf="editIndex !== i" (click)="editTask(i)">Edit</button>
+        <button *ngIf="editIndex === i" (click)="updateTask()">Update</button>
+        <button (click)="deleteTask(i)">Delete</button>
+        <button (click)="moveTask(i, 'inprogress')">➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In Progress Column -->
+  <div class="column">
+    <h3>⚡ In Progress</h3>
+    <div *ngFor="let task of getTasks('inprogress'); let i = index" class="task">
+      <span *ngIf="editIndex !== i">{{ task.title }}</span>
+      <input *ngIf="editIndex === i" [(ngModel)]="editValue">
+      
+      <div class="actions">
+        <button *ngIf="editIndex !== i" (click)="editTask(i)">Edit</button>
+        <button *ngIf="editIndex === i" (click)="updateTask()">Update</button>
+        <button (click)="deleteTask(i)">Delete</button>
+        <button (click)="moveTask(i, 'todo')">⬅️</button>
+        <button (click)="moveTask(i, 'done')">➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done Column -->
+  <div class="column">
+    <h3>✅ Done</h3>
+    <div *ngFor="let task of getTasks('done'); let i = index" class="task">
+      <span>{{ task.title }}</span>
+      <div class="actions">
+        <button (click)="deleteTask(i)">Delete</button>
+        <button (click)="moveTask(i, 'inprogress')">⬅️</button>
+      </div>
+    </div>
+  </div>
+</div>
