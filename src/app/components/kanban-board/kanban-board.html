@@ -5,6 +5,7 @@
 </div>
 
 <div class="board">
+
   <!-- To Do Column -->
   <div class="column"
        cdkDropList
@@ -16,11 +17,12 @@
          cdkDrag>
       <span *ngIf="editIndex !== i">{{ task.title }}</span>
       <input *ngIf="editIndex === i" [(ngModel)]="editValue">
-      
+
       <div class="actions">
         <button *ngIf="editIndex !== i" (click)="editTask(i)">Edit</button>
         <button *ngIf="editIndex === i" (click)="updateTask()">Update</button>
         <button (click)="deleteTask(i)">Delete</button>
+        <button (click)="moveTask(i, 'inprogress')">➡️</button>
       </div>
     </div>
   </div>
@@ -41,6 +43,8 @@
         <button *ngIf="editIndex !== i" (click)="editTask(i)">Edit</button>
         <button *ngIf="editIndex === i" (click)="updateTask()">Update</button>
         <button (click)="deleteTask(i)">Delete</button>
+        <button (click)="moveTask(i, 'todo')">⬅️</button>
+        <button (click)="moveTask(i, 'done')">➡️</button>
       </div>
     </div>
   </div>
@@ -57,7 +61,9 @@
       <span>{{ task.title }}</span>
       <div class="actions">
         <button (click)="deleteTask(i)">Delete</button>
+        <button (click)="moveTask(i, 'inprogress')">⬅️</button>
       </div>
     </div>
   </div>
+
 </div>

@@ -1,8 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-// ✅ Import Angular CDK Drag & Drop
 import { DragDropModule, CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 
 interface Task {
@@ -13,7 +11,7 @@ interface Task {
 @Component({
   selector: 'kanban-board',
   standalone: true,
-  imports: [CommonModule, FormsModule, DragDropModule], // ✅ Added DragDropModule
+  imports: [CommonModule, FormsModule, DragDropModule],
   templateUrl: './kanban-board.html',
   styleUrls: ['./kanban-board.css']
 })
@@ -56,7 +54,7 @@ export class KanbanBoard {
     return this.tasks.filter(task => task.status === status);
   }
 
-  // ✅ Drag & Drop function
+  // ✅ Drag & Drop
   drop(event: CdkDragDrop<Task[]>, status: 'todo' | 'inprogress' | 'done') {
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
@@ -67,8 +65,12 @@ export class KanbanBoard {
         event.previousIndex,
         event.currentIndex
       );
-      // ✅ Update status after dropping
       event.container.data[event.currentIndex].status = status;
     }
+  }
+
+  // ✅ Arrow button move
+  moveTask(i: number, newStatus: 'todo' | 'inprogress' | 'done') {
+    this.tasks[i].status = newStatus;
   }
 }
