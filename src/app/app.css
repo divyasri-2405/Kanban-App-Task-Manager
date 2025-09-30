@@ -1,0 +1,79 @@
+/* General app background and font */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fed6f1;
+}
+
+/* Center the main heading */
+h1 {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 2rem;
+  color: dark black;
+}
+
+/* Scrollbar styling for columns container */
+.columns-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.columns-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+.columns-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Style buttons globally */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Input field style */
+input[type="text"] {
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+/* Textarea style */
+textarea {
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  padding: 5px;
+  font-size: 0.9rem;
+  width: 100%;
+  resize: vertical;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .columns-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .column {
+    width: 90% !important;
+    margin-bottom: 15px;
+  }
+
+  .add-column-section {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

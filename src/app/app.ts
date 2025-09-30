@@ -5,6 +5,7 @@ import { KanbanBoard } from './components/kanban-board/kanban-board';
   selector: 'app-root',
   standalone: true,
   imports: [KanbanBoard],
-  templateUrl: './app.html'
+  templateUrl: './app.html',
+  styleUrls: ['./app.css']
 })
 export class App {}
