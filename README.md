@@ -50,6 +50,13 @@ For end-to-end (e2e) testing, run:
 
 ```bash
 ng e2e
+
+## milestone 2
+https://drive.google.com/file/d/19DvdUoa-IF6yad3XwQQqZwZRP8I691bj/view?usp=sharing
+
+## milestone 1
+https://drive.google.com/file/d/19DvdUoa-IF6yad3XwQQqZwZRP8I691bj/view?usp=sharing
+
 ```
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
