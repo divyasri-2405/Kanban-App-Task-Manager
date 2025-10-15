@@ -8,4 +8,4 @@ import { KanbanBoard } from './components/kanban-board/kanban-board';
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
-export class App {}
+export class AppComponent {}

@@ -52,9 +52,6 @@ export class KanbanBoard implements OnInit {
     }
   }
 
-  /** -------------------------
-      Local Storage Methods
-  ------------------------- */
   saveToStorage() {
     if (typeof window !== 'undefined') {
       localStorage.setItem('kanbanData', JSON.stringify(this.columns));
@@ -65,11 +62,8 @@ export class KanbanBoard implements OnInit {
     if (typeof window !== 'undefined') {
       const data = localStorage.getItem('kanbanData');
       if (data) {
-        try {
-          this.columns = JSON.parse(data);
-        } catch {
-          this.columns = [];
-        }
+        try { this.columns = JSON.parse(data); } 
+        catch { this.columns = []; }
       }
     }
   }
@@ -83,62 +77,77 @@ export class KanbanBoard implements OnInit {
     this.columns.push({ name, tasks: [] });
     this.newColumnName = '';
     this.saveToStorage();
-    this.showSnack('✅ Column added!');
+    this.showSnack(`✅ Column added: "${name}"`);
   }
 
   editColumn(ci: number) {
-    const dialogRef = this.dialog.open(ColumnDialog, { data: { name: this.columns[ci].name, isEdit: true } });
+    const oldName = this.columns[ci].name;
+    const dialogRef = this.dialog.open(ColumnDialog, { data: { name: oldName, isEdit: true } });
     dialogRef.afterClosed().subscribe(result => {
       if (result?.name?.trim()) {
         this.columns[ci].name = result.name.trim();
         this.saveToStorage();
-        this.showSnack('✏️ Column updated!');
+        this.showSnack(`✏️ Column renamed from "${oldName}" to "${result.name}"`);
       }
     });
   }
 
   deleteColumn(ci: number) {
-    if (confirm('Are you sure you want to delete this column?')) {
-      this.columns.splice(ci, 1);
-      this.saveToStorage();
-      this.showSnack('🗑️ Column deleted!');
-    }
+    const deleted = this.columns.splice(ci, 1)[0];
+    this.saveToStorage();
+    this.showSnack(`🗑️ Column deleted: "${deleted.name}"`);
   }
 
   /** -------------------------
       Task Methods
   ------------------------- */
   addTask(ci: number) {
+    const columnName = this.columns[ci].name;
     const dialogRef = this.dialog.open(TaskDialog, { data: { title: '', description: '', priority: 'Low', isEdit: false } });
+
     dialogRef.afterClosed().subscribe(result => {
       if (result?.title?.trim()) {
         this.columns[ci].tasks.push({ ...result });
         this.saveToStorage();
-        this.showSnack('✅ Task added!');
+        this.showSnack(`✅ Task "${result.title}" added in "${columnName}"`);
       }
     });
   }
 
   editTask(ci: number, ti: number) {
     const task = this.columns[ci].tasks[ti];
-    const dialogRef = this.dialog.open(TaskDialog, { data: { title: task.title, description: task.description, priority: task.priority || 'Low', isEdit: true } });
+    const columnName = this.columns[ci].name;
+    const dialogRef = this.dialog.open(TaskDialog, { data: { ...task, isEdit: true } });
+
     dialogRef.afterClosed().subscribe(result => {
-      if (result?.title?.trim()) {
-        task.title = result.title;
-        task.description = result.description;
-        task.priority = result.priority;
+      if (result) {
+        const titleChanged = result.title !== task.title;
+        const descChanged = result.description !== task.description;
+        const priorityChanged = result.priority !== task.priority;
+
+        Object.assign(task, result);
         this.saveToStorage();
-        this.showSnack('✏️ Task updated!');
+
+        // Single notification if all three fields are updated
+        if (titleChanged && descChanged && priorityChanged) {
+          this.showSnack(`✏️ Task "${task.title}" updated in "${columnName}"`);
+        } else {
+          if (titleChanged)
+            this.showSnack(`✏️ Task Title updated in "${columnName}": "${task.title}"`);
+          if (descChanged)
+            this.showSnack(`📝 Task Description updated in "${columnName}": "${task.description}"`);
+          if (priorityChanged)
+            this.showSnack(`⭐ Task Priority updated in "${columnName}": "${task.priority}"`);
+        }
       }
     });
   }
 
   deleteTask(ci: number, ti: number) {
-    if (confirm('Are you sure you want to delete this task?')) {
-      this.columns[ci].tasks.splice(ti, 1);
-      this.saveToStorage();
-      this.showSnack('🗑️ Task deleted!');
-    }
+    const columnName = this.columns[ci].name;
+    const deleted = this.columns[ci].tasks.splice(ti, 1)[0];
+    this.saveToStorage();
+    this.showSnack(`🗑️ Task "${deleted.title}" deleted from "${columnName}"`);
   }
 
   /** -------------------------
@@ -146,12 +155,19 @@ export class KanbanBoard implements OnInit {
   ------------------------- */
   dropColumn(event: CdkDragDrop<Column[]>) {
     moveItemInArray(this.columns, event.previousIndex, event.currentIndex);
+    const colName = this.columns[event.currentIndex].name;
+    this.showSnack(`↕️ Column "${colName}" moved from ${event.previousIndex + 1} to ${event.currentIndex + 1}`);
     this.saveToStorage();
   }
 
   dropTask(event: CdkDragDrop<Task[]>) {
+    const fromColumnIndex = +event.previousContainer.id.split('task-list-')[1];
+    const toColumnIndex = +event.container.id.split('task-list-')[1];
+
     if (event.previousContainer === event.container) {
       moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
+      const task = event.container.data[event.currentIndex];
+      this.showSnack(`↕️ Task "${task.title}" reordered in "${this.columns[toColumnIndex].name}"`);
     } else {
       transferArrayItem(
         event.previousContainer.data,
@@ -159,23 +175,14 @@ export class KanbanBoard implements OnInit {
         event.previousIndex,
         event.currentIndex
       );
+      const task = event.container.data[event.currentIndex];
+      this.showSnack(`↔️ Task "${task.title}" moved from "${this.columns[fromColumnIndex].name}" to "${this.columns[toColumnIndex].name}"`);
     }
     this.saveToStorage();
   }
 
-  getTaskListId(ci: number) {
-    return `task-list-${ci}`;
-  }
-
-  getConnectedTaskListIds(ci: number) {
-    return this.columns
-      .map((_, i) => this.getTaskListId(i))
-      .filter((_, i) => i !== ci);
-  }
-
-  /** -------------------------
-      Column Positioning
-  ------------------------- */
+  getTaskListId(ci: number) { return `task-list-${ci}`; }
+  getConnectedTaskListIds(ci: number) { return this.columns.map((_, i) => this.getTaskListId(i)).filter((_, i) => i !== ci); }
   getColumnPositionClass(ci: number): string {
     if (this.columns.length !== 3) return '';
     if (ci === 0) return 'left-column';
@@ -185,7 +192,7 @@ export class KanbanBoard implements OnInit {
   }
 
   showSnack(msg: string) {
-    this.snackBar.open(msg, '', { duration: 2000 });
+    this.snackBar.open(msg, '', { duration: 2500, horizontalPosition: 'right', verticalPosition: 'top' });
   }
 }
 
@@ -198,7 +205,7 @@ export class KanbanBoard implements OnInit {
   imports: [CommonModule, FormsModule, MatInputModule, MatButtonModule, MatDialogModule],
   template: `
     <h2 mat-dialog-title>{{data.isEdit ? 'Edit Task' : 'Add Task'}}</h2>
-    <mat-dialog-content>
+    <mat-dialog-content style="width:400px; max-width:90vw;">
       <mat-form-field style="width:100%">
         <mat-label>Title</mat-label>
         <input matInput [(ngModel)]="data.title">
@@ -240,7 +247,7 @@ export class TaskDialog {
   imports: [CommonModule, FormsModule, MatInputModule, MatButtonModule, MatDialogModule],
   template: `
     <h2 mat-dialog-title>{{data.isEdit ? 'Edit Column' : 'Add Column'}}</h2>
-    <mat-dialog-content>
+    <mat-dialog-content style="width:400px; max-width:90vw;">
       <mat-form-field style="width:100%">
         <mat-label>Column Name</mat-label>
         <input matInput [(ngModel)]="data.name">

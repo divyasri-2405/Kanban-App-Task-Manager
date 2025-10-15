@@ -19,8 +19,7 @@
 .columns-container {
   display: flex;
   justify-content: space-between;
-  padding: 5px;
-  gap: 5px; /* columns closer together */
+  gap: 5px;
 }
 
 .column {
@@ -29,12 +28,7 @@
   border-radius: 8px;
   min-width: 230px;
   flex: 0 0 auto;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
-
-.left-column { align-self: flex-start; }
-.center-column { margin: 0 auto; }
-.right-column { align-self: flex-end; }
 
 .column-header {
   display: flex;
@@ -55,8 +49,6 @@
   background-color: #f4f4f4;
   border-radius: 5px;
   padding: 6px;
-  display: flex;
-  flex-direction: column;
 }
 
 .priority-label {
@@ -65,16 +57,10 @@
   padding: 2px 4px;
   border-radius: 4px;
   display: inline-block;
-  width: fit-content;
 }
 
 .task.Low .priority-label { background-color: #dcedc8; color: #33691e; }
 .task.Medium .priority-label { background-color: #fff9c4; color: #f57f17; }
 .task.High .priority-label { background-color: #ffcdd2; color: #b71c1c; }
 
-.task-actions {
-  display: flex;
-  gap: 4px;
-  margin-top: 4px;
-  flex-wrap: wrap;
-}
+.task-actions { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }

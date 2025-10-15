@@ -8,10 +8,10 @@
      (cdkDropListDropped)="dropColumn($event)"
      cdkDropListOrientation="horizontal">
 
-  <div *ngFor="let column of columns; let ci = index" cdkDrag [ngClass]="getColumnPositionClass(ci)" class="column">
+  <div *ngFor="let column of columns; let ci=index" cdkDrag [ngClass]="getColumnPositionClass(ci)" class="column">
 
     <div class="column-header">
-      <h3>{{ column.name }}</h3>
+      <h3>{{column.name}}</h3>
       <button mat-button color="primary" (click)="editColumn(ci)">✏️</button>
       <button mat-button color="warn" (click)="deleteColumn(ci)">🗑️</button>
     </div>
@@ -21,13 +21,13 @@
          [cdkDropListData]="column.tasks"
          [cdkDropListConnectedTo]="getConnectedTaskListIds(ci)"
          (cdkDropListDropped)="dropTask($event)">
-      <div *ngFor="let task of column.tasks; let ti = index" cdkDrag class="task" [ngClass]="task.priority">
-        <strong>{{ task.title }}</strong>
-        <div>{{ task.description }}</div>
-        <div class="priority-label">{{ task.priority }}</div>
+      <div *ngFor="let task of column.tasks; let ti=index" cdkDrag class="task" [ngClass]="task.priority">
+        <strong>{{task.title}}</strong>
+        <div>{{task.description}}</div>
+        <div class="priority-label">{{task.priority}}</div>
         <div class="task-actions">
-          <button mat-button color="primary" (click)="editTask(ci, ti)">✏️</button>
-          <button mat-button color="warn" (click)="deleteTask(ci, ti)">🗑️</button>
+          <button mat-button color="primary" (click)="editTask(ci,ti)">✏️</button>
+          <button mat-button color="warn" (click)="deleteTask(ci,ti)">🗑️</button>
         </div>
       </div>
     </div>
