@@ -52,13 +52,13 @@ For end-to-end (e2e) testing, run:
 ng e2e
 
 ##milestone 3
-https://drive.google.com/file/d/12YxKxnf69XPvwG83smCZg5uef6DvC5X6/view?usp=sharing
+https://drive.google.com/file/d/1aVZShSVqSWcAnn0iHNy5-zbfwi2hQkX1/view?usp=sharing
 
 ## milestone 2
-https://drive.google.com/file/d/1ZMVxurAiq6HMQx-UB7V-VxshJNZlUwx-/view?usp=sharing
+https://drive.google.com/file/d/1CFMrc0ccb8ze8T3m9gL1wHgWVksIeEdt/view?usp=sharing
 
 ## milestone 1
-https://drive.google.com/file/d/1uf4dHwN16CRPGtrI6evGiV4iVFJTgTSh/view?usp=sharing
+https://drive.google.com/file/d/1Wk9ZNMZ9Plfj5_3FJCHhqgkrJFRilJjm/view?usp=sharing
 
 ```
 
